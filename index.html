@@ -280,6 +280,8 @@ a { text-decoration: none; color: inherit; }
   background: rgba(45,46,135,0.06);
 }
 
+.nav .t-short { display: none; }
+
 .nav-cta {
   background: var(--green);
   color: var(--purple-dark);
@@ -1478,6 +1480,11 @@ a { text-decoration: none; color: inherit; }
 
 .footer-social:hover { color: var(--green); }
 
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin: 18px 0 4px; font-size: 13px; }
+.footer-links a { color: rgba(255,255,255,0.75); text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover { color: var(--green); }
+.footer-links span { color: rgba(255,255,255,0.35); }
+
 .footer-copy {
   margin-top: 36px;
   font-size: 12px;
@@ -1598,6 +1605,10 @@ a { text-decoration: none; color: inherit; }
   .nav-logo-tagline { display: none; }
   .nav-logo-name { font-size: 18px; }
   .nav-cta { font-size: 12px; padding: 8px 18px; }
+  .nav .t-full { display: none; }
+  .nav .t-short { display: inline; }
+  .nav-suporte { display: none; }
+  .nav-logo img { height: 44px !important; }
 
   .hero-carousel { margin-top: 108px; height: 580px; }
   .hero-title { font-size: clamp(30px, 8vw, 44px); }
@@ -1623,7 +1634,14 @@ a { text-decoration: none; color: inherit; }
   .btn-whatsapp { width: 100%; justify-content: center; }
   .depoimentos-grid { grid-template-columns: 1fr; gap: 16px; }
   .cobertura-inner { flex-direction: column; gap: 36px; }
-  .footer { padding: 40px 0 24px; }
+  .footer { padding: 40px 0 96px; }
+}
+@media (max-width: 380px) {
+  .topbar-text-mobile { font-size: 10.5px; }
+  .topbar-text-mobile .fire { display: none; }
+  .countdown-block { min-width: 25px; padding: 2px 4px; }
+  .nav-logo img { height: 40px !important; }
+  .nav-cta { padding: 8px 14px; }
   .section-title { margin-bottom: 36px; }
 }
 </style>
@@ -1657,12 +1675,16 @@ a { text-decoration: none; color: inherit; }
       <img src="logo.png" alt="Gironet Fibra" style="height:60px; width:auto; display:block;">
     </a>
     <div style="display:flex; align-items:center; gap:10px;">
-      <a href="https://wa.me/5513974157157?text=Preciso%20de%20suporte%20técnico" target="_blank" class="nav-central">
+      <a href="https://ixc.gironetfibra.com.br/central_assinante_web/login" target="_blank" rel="noopener" class="nav-central nav-assinante">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="t-full">Central do Assinante</span><span class="t-short">Central</span>
+      </a>
+      <a href="https://wa.me/5513974157157?text=Preciso%20de%20suporte%20técnico" target="_blank" class="nav-central nav-suporte">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.86 7.68 19.79 19.79 0 01.77 4.05 2 2 0 012.75 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l.91-.91a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
         <span>Suporte</span>
       </a>
       <a href="https://wa.me/5513974157157?text=Olá!%20Quero%20contratar%20um%20plano%20Gironet%20Fibra." class="nav-cta" target="_blank">
-        Quero Assinar
+        <span class="t-full">Quero Assinar</span><span class="t-short">Assinar</span>
       </a>
     </div>
   </div>
@@ -2101,7 +2123,7 @@ a { text-decoration: none; color: inherit; }
 </section>
 
 <!-- ── COBERTURA ── -->
-<section class="cobertura">
+<section class="cobertura" id="cobertura">
   <div class="container">
     <div class="cobertura-inner">
       <div class="cobertura-left reveal from-left">
@@ -2164,7 +2186,7 @@ a { text-decoration: none; color: inherit; }
 </section>
 
 <!-- ── FOOTER ── -->
-<footer class="footer">
+<footer class="footer" id="contato">
   <div class="container">
     <img src="simbolo.png" alt="Gironet" style="height:72px; width:auto; margin-bottom:12px; mix-blend-mode:screen;">
     <div class="footer-tagline">Conexão não é promessa, é compromisso.</div>
@@ -2176,7 +2198,8 @@ a { text-decoration: none; color: inherit; }
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
       @gironet_provedor
     </a>
-    <div class="footer-copy">© 2026 Gironet Fibra. Todos os direitos reservados.</div>
+    <div class="footer-links"><a href="https://ixc.gironetfibra.com.br/central_assinante_web/login" target="_blank" rel="noopener">Central do Assinante</a><span>·</span><a href="https://gamer.gironetfibra.com.br/">Planos Gamer</a><span>·</span><a href="/politica-de-privacidade/">Política de Privacidade</a></div>
+    <div class="footer-copy">© 2026 Gironet Provedor de Internet e Telecomunicações · CNPJ 27.782.920/0001-65<br>Av. Dep. Ulisses Guimarães, 916 - Jardim Rio Branco, São Vicente/SP</div>
   </div>
 </footer>
 
